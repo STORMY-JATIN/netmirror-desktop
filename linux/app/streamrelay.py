@@ -212,7 +212,8 @@ def main():
     print("RELAY:", base)
     try:
         import subprocess
-        mpv = r"C:\Program Files\MPV Player\mpv.exe"
+        import shutil
+        mpv = shutil.which("mpv") or r"C:\Program Files\MPV Player\mpv.exe"
         args = [mpv, "--no-config", "--force-window",
                 "--title=NetMirror", f"{base}/play/{pid}/stream.m3u8"]
         print("MPV:", " ".join(args))

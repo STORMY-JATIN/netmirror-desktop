@@ -443,11 +443,14 @@ class RelayBridge:
     def try_mount_ubo(self, window):
         """Attempt to load uBlock Origin as a WebView2 extension.
 
-        Runs on the UI thread via the control's Invoke (the extension
-        API rejects worker threads). Logs the outcome either way; the
-        JS hook (with uBlock's own filter lists injected) is the
-        guaranteed fallback.
+        WebView2/Windows only: the extension API and the clr bridge do
+        not exist on the GTK (Linux) backend. On other platforms this
+        returns False and the JS filter fallback (which carries the
+        same uBO-derived data) stays in charge.
         """
+        if sys.platform != "win32":
+            log("[ubo] extension mount is WebView2-only; JS filters active")
+            return False
         if self.ubo_loaded:
             return False
         ubodir = self.ubo_dir()

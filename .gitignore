@@ -11,7 +11,11 @@ __pycache__/
 *.pyc
 build/
 dist/
+!linux/dist/
+linux/dist/*
+!linux/dist/*.deb
 *.spec
+.venv/
 
 # session — never commit cookies
 \# Netscape HTTP Cookie File.txt
