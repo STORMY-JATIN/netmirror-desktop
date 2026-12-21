@@ -1,0 +1,24 @@
+# runtime artifacts — never commit
+webview-profile/
+netmirror.log
+netmirror-light.log
+nm_cache.db
+stream_cache.json
+nmposters/
+
+# python
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+
+# session — never commit cookies
+\# Netscape HTTP Cookie File.txt
+cookies.txt
+
+# local
+*.har
+*.png
+config.json
+NetMirror.exe
